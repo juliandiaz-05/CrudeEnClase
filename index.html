@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grupo 7 - Gestor de Tareas CRUD</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="header__title">Gestor de Tareas API</h1>
+            <p class="header__subtitle">Ciclo completo de peticiones HTTP (GET, POST, PUT, DELETE)</p>
+        </header>
+
+        <section class="form-section">
+            <div class="card">
+                <h2 class="card__title" id="formTitle">Crear Tarea</h2>
+                
+                <form id="taskForm" class="form" novalidate>
+                    <input type="hidden" id="taskId">
+
+                    <div class="form__group">
+                        <label for="taskTitle" class="form__label">Descripción de la tarea</label>
+                        <input 
+                            type="text" 
+                            id="taskTitle" 
+                            class="form__input" 
+                            placeholder="Ej. Estudiar para la evaluación de Java"
+                            aria-required="true"
+                        >
+                        <span class="form__error" id="taskError"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn--primary" id="submitBtn">
+                        <span class="btn__text">Guardar Tarea</span>
+                        <span class="btn__icon">➤</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <section class="messages-section">
+            <div class="messages-header">
+                <h2 class="messages-header__title">Lista de Tareas (READ)</h2>
+                <span class="messages-header__count" id="taskCount">0 tareas</span>
+            </div>
+            
+            <div id="tasksContainer" class="messages-container">
+                <div class="messages-empty" id="loadingState">
+                    <p class="messages-empty__text">Conectando con la API...</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p class="footer__text">TRABAJO CRUD</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
